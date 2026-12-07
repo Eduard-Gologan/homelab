@@ -1,0 +1,22 @@
+# Homepage (no published port, reached through Caddy): start page with links,
+# status dots and widgets (https://home.home.arpa).
+# API keys come from .env (HOMEPAGE_VAR_* usable as {{HOMEPAGE_VAR_*}} in the YAML).
+# After editing .env: docker compose up -d --force-recreate   (restart does NOT reread .env)
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # hosts allowed to open the UI (Homepage rejects any other Host header)
+      HOMEPAGE_ALLOWED_HOSTS: home.home.arpa,${SERVER_IP:?set SERVER_IP in .env}:3002
+    volumes:
+      - ./config:/app/config      # only services/settings/widgets.yaml are versioned
+      - /:/host:ro                # host root FS, for the disk usage widget
+      - /mnt/media:/media:ro      # media disk, for the disk usage widget
+
+networks:
+  default:
+    name: proxy        # shared external network: docker network create proxy
+    external: true

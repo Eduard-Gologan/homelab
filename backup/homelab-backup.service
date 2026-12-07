@@ -1,0 +1,13 @@
+# /etc/systemd/system/homelab-backup.service
+[Unit]
+Description=Nightly homelab backup (restic)
+RequiresMountsFor=/mnt/backup /srv
+After=docker.service postgresql.service
+
+[Service]
+Type=oneshot
+# restic needs HOME for its cache; systemd does not set it for root services
+Environment=HOME=/root
+ExecStart=/usr/local/sbin/homelab-backup.sh
+Nice=10
+IOSchedulingClass=idle

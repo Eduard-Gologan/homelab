@@ -1,0 +1,14 @@
+# Uptime Kuma: HTTP/TCP/DNS monitoring. Monitors use container names on "proxy"
+# (e.g. http://dozzle:8080), because the web UIs publish no host port.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data          # SQLite DB + config
+
+networks:
+  default:
+    name: proxy        # shared external network: docker network create proxy
+    external: true

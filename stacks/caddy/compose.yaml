@@ -1,0 +1,22 @@
+# Caddy: reverse proxy with HTTPS for every web UI under *.home.arpa.
+# It is the only entry point for web UIs: it reaches the containers by name on the
+# shared "proxy" network, so they publish no port. Certificates come from Caddy's
+# own local CA (local_certs): import its root CA on the clients once (docs/setup.md 8c).
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data              # local CA + certificates (NOT committed)
+      - ./config:/config
+      - /srv/telemetry/run:/run/telemetry:ro   # gunicorn socket of server-telemetry-analytics
+
+networks:
+  default:
+    name: proxy        # shared external network: docker network create proxy
+    external: true

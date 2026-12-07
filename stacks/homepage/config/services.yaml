@@ -1,0 +1,73 @@
+# href = what the browser opens (HTTPS via Caddy)
+# siteMonitor / widget.url = what the Homepage container calls (container:port on "proxy")
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: https://jellyfin.home.arpa
+        description: Film e serie
+        siteMonitor: http://jellyfin:8096
+        widget:
+          type: jellyfin
+          version: 2          # recent Jellyfin removed the /emby routes (v1 -> 404)
+          url: http://jellyfin:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+          enableBlocks: true
+          enableNowPlaying: true
+- Rete e gestione:
+    - Pi-hole:
+        icon: pi-hole.png
+        href: https://pihole.home.arpa/admin
+        description: DNS e blocco pubblicità
+        siteMonitor: http://pihole:80/admin
+        widget:
+          type: pihole
+          url: http://pihole:80
+          version: 6
+          key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"   # web UI password
+    - Portainer:
+        icon: portainer.png
+        href: https://portainer.home.arpa
+        description: Gestione Docker
+        siteMonitor: https://portainer:9443
+        widget:
+          type: portainer
+          url: https://portainer:9443
+          env: 3              # environment id: number in the Portainer URL (#!/3/docker/...)
+          key: "{{HOMEPAGE_VAR_PORTAINER_KEY}}"
+- Monitoraggio:
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: https://kuma.home.arpa
+        description: Stato dei servizi
+        siteMonitor: http://uptime-kuma:3001
+    - Beszel:
+        icon: beszel.png
+        href: https://beszel.home.arpa
+        description: CPU, RAM, disco
+        siteMonitor: http://beszel:8090
+    - Dozzle:
+        icon: dozzle.png
+        href: https://logs.home.arpa
+        description: Log dei container
+        siteMonitor: http://dozzle:8080
+    - Telemetry:
+        href: https://telemetry.home.arpa
+        description: Metriche, log e anomalie del server
+        icon: mdi-chart-line
+        siteMonitor: http://caddy:8081/api/hosts/
+        widget:
+          type: customapi
+          url: http://caddy:8081/api/hosts/   # internal Caddy entry -> gunicorn socket
+          refreshInterval: 60000
+          mappings:
+            - field: 0.online
+              label: Collector
+              remap:
+                - value: true
+                  to: Online
+                - any: true
+                  to: Fermo
+            - field: 0.last_seen
+              label: Ultimo campione
+              format: relativeDate
+              locale: it

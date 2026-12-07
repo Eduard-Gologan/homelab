@@ -1,0 +1,19 @@
+# Beszel agent: collects host + container metrics for the Beszel hub.
+# Host network: it needs the real network interfaces and listens on :45876.
+# KEY (hub public key) and TOKEN come from the hub "Add system" dialog -> .env
+services:
+  beszel-agent:
+    image: henrygd/beszel-agent
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./beszel_agent_data:/var/lib/beszel-agent
+      # monitor other disks / partitions by mounting a folder in /extra-filesystems
+      # - /mnt/disk/.beszel:/extra-filesystems/sda1:ro
+    environment:
+      LISTEN: 45876
+      KEY: ${BESZEL_KEY:?set BESZEL_KEY in .env}
+      TOKEN: ${BESZEL_TOKEN:?set BESZEL_TOKEN in .env}
+      HUB_URL: http://${SERVER_IP:?set SERVER_IP in .env}:8090

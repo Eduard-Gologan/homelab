@@ -1,0 +1,25 @@
+# Secrets: never commit real values
+.env
+*.env
+!*.env.example
+!.env.example
+stacks/dozzle/data/users.yml
+**/password
+**/*.key
+**/*.pem
+
+# Runtime data of containers
+stacks/*/data/
+!stacks/dozzle/data/
+stacks/dozzle/data/*
+!stacks/dozzle/data/users.yml.example
+stacks/*/config/*
+!stacks/homepage/config/services.yaml
+!stacks/homepage/config/settings.yaml
+!stacks/homepage/config/widgets.yaml
+stacks/*/cache/
+stacks/pihole/etc-pihole/
+stacks/beszel/beszel_data/
+stacks/beszel-agent/beszel_agent_data/
+stacks/caddy/data/
+stacks/caddy/config/

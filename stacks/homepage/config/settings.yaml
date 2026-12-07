@@ -1,0 +1,18 @@
+title: Homelab
+language: it
+theme: dark
+color: slate
+headerStyle: boxed
+statusStyle: dot
+cardBlur: xl
+hideVersion: true
+background:
+  # remote image (Unsplash); a local file mounted in /app/public/images also works
+  image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920
+  blur: md
+  brightness: 40
+  saturate: 80
+layout:
+  Media: {style: row, columns: 1}
+  Rete e gestione: {style: row, columns: 2}
+  Monitoraggio: {style: row, columns: 3}

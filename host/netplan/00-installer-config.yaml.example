@@ -1,0 +1,12 @@
+# /etc/netplan/00-installer-config.yaml  (chmod 600, contains the Wi-Fi password)
+# Address is DHCP: a fixed IP is guaranteed by a DHCP reservation on the router.
+# Apply: sudo netplan try
+network:
+  version: 2
+  renderer: networkd
+  wifis:
+    wlp2s0:
+      dhcp4: true
+      access-points:
+        "HOME-SSID":
+          password: "CHANGE-ME"

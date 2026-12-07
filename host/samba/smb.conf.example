@@ -1,0 +1,11 @@
+# Append to /etc/samba/smb.conf (native Samba, not in Docker)
+# Then: sudo testparm && sudo systemctl restart smbd
+# Samba user (separate password from Linux): sudo smbpasswd -a opsadmin
+# Single-user share, writable by that user only.
+[media]
+   path = /mnt/media
+   valid users = opsadmin
+   read only = no
+   browseable = yes
+   create mask = 0664
+   directory mask = 0775

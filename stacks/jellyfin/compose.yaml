@@ -1,0 +1,22 @@
+# Jellyfin: media server with Intel VA-API hardware transcoding.
+# group_add = GID of the "render" group on the host (getent group render).
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"               # kept for TV / mobile apps on the LAN
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "991"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache            # excluded from backups
+      - /mnt/media:/media:ro      # external HDD, read-only
+
+networks:
+  default:
+    name: proxy        # shared external network: docker network create proxy
+    external: true

@@ -1,0 +1,54 @@
+# Validate before reloading:
+#   docker compose exec caddy caddy validate --config /etc/caddy/Caddyfile
+#   docker compose exec caddy caddy reload  --config /etc/caddy/Caddyfile
+# NOTE: one-line blocks like "site { reverse_proxy x }" are NOT valid:
+# the opening brace ends the line and each directive goes on its own line.
+# Upstreams are container names on the "proxy" network (container port, not host port).
+{
+	local_certs
+}
+
+jellyfin.home.arpa {
+	reverse_proxy jellyfin:8096
+}
+
+kuma.home.arpa {
+	reverse_proxy uptime-kuma:3001
+}
+
+pihole.home.arpa {
+	reverse_proxy pihole:80
+}
+
+logs.home.arpa {
+	reverse_proxy dozzle:8080
+}
+
+beszel.home.arpa {
+	reverse_proxy beszel:8090
+}
+
+portainer.home.arpa {
+	reverse_proxy https://portainer:9443 {
+		transport http {
+			tls_insecure_skip_verify   # Portainer uses a self-signed cert internally
+		}
+	}
+}
+
+home.home.arpa {
+	reverse_proxy homepage:3000
+}
+
+# Django/DRF app (gunicorn on the host, unix socket mounted read-only)
+telemetry.home.arpa {
+	reverse_proxy unix//run/telemetry/gunicorn.sock
+}
+
+# Internal plain-HTTP entry, NOT published on the host: only containers on "proxy"
+# reach it (Homepage customapi widget, Kuma). Host header must match Django ALLOWED_HOSTS.
+http://:8081 {
+	reverse_proxy unix//run/telemetry/gunicorn.sock {
+		header_up Host telemetry.home.arpa
+	}
+}

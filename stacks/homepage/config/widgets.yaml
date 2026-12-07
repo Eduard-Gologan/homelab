@@ -1,0 +1,31 @@
+- greeting:
+    text_size: xl
+    text: Homelab
+- resources:
+    label: Processore
+    cpu: true
+    cpuload: true
+- resources:
+    label: Memoria RAM
+    memory: true
+- resources:
+    label: Sistema
+    disk: /host        # host root FS (ubuntu-lv)
+- resources:
+    label: Dati e Docker
+    disk: /            # container root = /var/lib/docker -> /srv (data-lv)
+- resources:
+    label: Film e serie
+    disk: /media       # external USB HDD
+- openmeteo:
+    label: Meteo
+    latitude: 41.90    # example coordinates: use your town
+    longitude: 12.50
+    timezone: Europe/Rome
+    units: metric
+    cache: 15
+- datetime:
+    text_size: md
+    format:
+      dateStyle: full
+      timeStyle: short

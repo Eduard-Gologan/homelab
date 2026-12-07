@@ -1,0 +1,24 @@
+# Pi-hole v6: network-wide DNS sinkhole.
+# Web UI only through Caddy (https://pihole.home.arpa/admin); only DNS is published.
+# Requires systemd-resolved DNSStubListener=no (port 53 must be free on the host).
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      TZ: Europe/Rome
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
+      FTLCONF_dns_listeningMode: all
+      # every *.home.arpa name resolves to the server, where Caddy answers
+      FTLCONF_misc_dnsmasq_lines: "address=/home.arpa/${SERVER_IP}"
+    volumes:
+      - ./etc-pihole:/etc/pihole
+
+networks:
+  default:
+    name: proxy        # shared external network: docker network create proxy
+    external: true

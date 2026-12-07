@@ -1,0 +1,14 @@
+# Portainer CE: web UI for Docker (HTTPS with self-signed cert)
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/data
+
+networks:
+  default:
+    name: proxy        # shared network: docker network create proxy
+    external: true

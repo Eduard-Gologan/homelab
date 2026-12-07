@@ -1,0 +1,19 @@
+# /etc/fstab. UUIDs/ids are placeholders: get yours with  sudo blkid  or  lsblk -f
+# Always mount USB disks by UUID: device names (sda/sdb) change between reboots.
+
+# Created by the installer (LVM root, /boot, EFI, swap file)
+/dev/disk/by-id/dm-uuid-LVM-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX / ext4 defaults 0 1
+/dev/disk/by-uuid/00000000-0000-0000-0000-000000000b00 /boot ext4 defaults 0 1
+/dev/disk/by-uuid/ABCD-1234 /boot/efi vfat defaults 0 1
+/swap.img  none  swap  sw  0 0
+
+# LVM data volume for services, containers and the database
+/dev/ubuntu-vg/data-lv  /srv  ext4  defaults  0 2
+
+# Docker and containerd data live on /srv (bind mounts, one line each!)
+/srv/docker      /var/lib/docker      none  bind  0 0
+/srv/containerd  /var/lib/containerd  none  bind  0 0
+
+# External USB HDD: nofail so the server still boots if the disk is missing
+UUID=00000000-0000-0000-0000-00000000b4c0  /mnt/backup  ext4  defaults,noatime,nofail,x-systemd.device-timeout=10s  0  2
+UUID=00000000-0000-0000-0000-0000000ed1a0  /mnt/media   ext4  defaults,noatime,nofail,x-systemd.device-timeout=10s  0  2
